@@ -1,0 +1,15 @@
+version: '3.8'
+
+services:
+  # API Service
+  api:
+    build: .
+    container_name: ai-review-api
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./models:/app/models
+      - ./data:/app/data
+    command: python api.py
+    restart: unless-stopped
+
